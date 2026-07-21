@@ -4,6 +4,7 @@ import backend.dto.RegisterRequest;
 import backend.entity.User;
 import backend.service.UserService;
 import org.springframework.web.bind.annotation.*;
+import backend.dto.LoginRequest;
 
 @RestController
 @RequestMapping("/api/users")
@@ -19,4 +20,9 @@ public class UserController {
     public User register(@RequestBody RegisterRequest request) {
         return userService.register(request);
     }
+
+    @PostMapping("/login")
+    public String login(@RequestBody LoginRequest request) {
+    return userService.login(request);
+   }
 }
