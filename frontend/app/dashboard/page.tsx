@@ -1,4 +1,20 @@
+"use client";
+
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+
 export default function Dashboard() {
+
+  const router = useRouter();
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      router.push("/login");
+    }
+  }, [router]);
+
   return (
     <div className="min-h-screen bg-gray-100">
 
@@ -12,21 +28,33 @@ export default function Dashboard() {
       >
         <div className="absolute inset-0 bg-black/50"></div>
 
-        <div className="relative h-full flex flex-col justify-center items-center text-white text-center">
-          
-          
-        <h1 className="text-5xl font-bold text-white">
-         ಕಾಫಿ ನಾಡಿಗೆ ಸುಸ್ವಾಗತ
-        </h1>
-         
-<p className="mt-4 text-xl text-white">
-  Welcome to the Land of Coffee
-</p>
+        {/* Logout Button */}
+        <div className="absolute top-6 right-6 z-10">
+          <button
+            onClick={() => {
+              localStorage.removeItem("token");
+              router.push("/login");
+            }}
+            className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700"
+          >
+            Logout
+          </button>
+        </div>
 
+        <div className="relative h-full flex flex-col justify-center items-center text-white text-center">
+
+          <h1 className="text-5xl font-bold">
+            ಕಾಫಿ ನಾಡಿಗೆ ಸುಸ್ವಾಗತ
+          </h1>
+
+          <p className="mt-4 text-xl">
+            Welcome to the Land of Coffee
+          </p>
 
           <p className="mt-4 text-xl">
             Explore Coffee Estates, Hills & Hidden Escapes
           </p>
+
         </div>
       </div>
 
@@ -74,7 +102,7 @@ export default function Dashboard() {
           <div className="bg-white rounded-xl shadow-lg overflow-hidden">
             <img
               src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b"
-              alt="Nature"
+              alt="Nature Retreats"
               className="w-full h-52 object-cover"
             />
             <div className="p-4">

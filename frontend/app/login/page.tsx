@@ -20,34 +20,46 @@ export default function LoginPage() {
     });
   };
 
-  const handleSubmit = async (
-    e: React.FormEvent
-  ) => {
-    e.preventDefault();
+ const handleSubmit = async (
+  e: React.FormEvent
+) => {
+  e.preventDefault();
 
-    try {
-      const response = await fetch(
-        "http://localhost:8080/api/users/login",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(formData),
-        }
+  try {
+    const response = await fetch(
+      "http://localhost:8080/api/users/login",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      }
+    );
+
+    if (response.ok) {
+
+      const data = await response.json();
+
+      localStorage.setItem(
+        "token",
+        data.token
       );
+
+      router.push("/dashboard");
+
+    } else {
 
       const message = await response.text();
 
-      if (response.ok) {
-       router.push("/dashboard");
-      } else {
-        alert(message);
-      }
-    } catch (error) {
-      alert("Unable to connect to Backend");
+      alert(message);
     }
-  };
+
+  } catch (error) {
+    console.error(error);
+    alert("Unable to connect to Backend");
+  }
+};
 
   return (
     <div
