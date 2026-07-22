@@ -9,20 +9,27 @@ import backend.exception.EmailAlreadyExistsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import backend.dto.LoginRequest;
 import backend.exception.InvalidCredentialsException;
+import backend.dto.LoginResponse;
+import backend.jwt.JwtService;
 
 @Service
 public class UserService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
 
-    public UserService(UserRepository userRepository,
-                   PasswordEncoder passwordEncoder) {
+    
+public UserService(UserRepository userRepository,
+                   PasswordEncoder passwordEncoder,
+                   JwtService jwtService) {
 
     this.userRepository = userRepository;
     this.passwordEncoder = passwordEncoder;
+    this.jwtService = jwtService;
 }
+
 
     public User register(RegisterRequest request)
      {
@@ -43,24 +50,26 @@ public class UserService {
 
         return userRepository.save(user);
     }
+    public LoginResponse login(LoginRequest request) {
 
-    public String login(LoginRequest request) 
-    {
-
-         User user = userRepository
+    User user = userRepository
             .findByEmail(request.getEmail())
             .orElseThrow(() ->
                     new InvalidCredentialsException("Invalid email"));
 
-         boolean passwordMatches =
+    boolean passwordMatches =
             passwordEncoder.matches(
                     request.getPassword(),
                     user.getPassword());
 
-             if (!passwordMatches) {
-                throw new InvalidCredentialsException("Invalid password");
-                }
-
-        return "Login successful";
+    if (!passwordMatches) {
+        throw new InvalidCredentialsException("Invalid password");
     }
+
+    String token =
+            jwtService.generateToken(
+                    user.getEmail(), user.getRole().name() );
+
+    return new LoginResponse(token);
+}
 }
