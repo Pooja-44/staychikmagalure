@@ -1,6 +1,9 @@
 package backend.config;
 
 import backend.jwt.JwtFilter;
+
+
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -28,7 +31,10 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/health",
                                 "/api/users/register",
-                                "/api/users/login"
+                                "/api/users/login",
+                                "/api/password/forgot",
+                                "/api/password/verify-otp",
+                                "/api/password/reset"
                         )
                         .permitAll()
                         .anyRequest()

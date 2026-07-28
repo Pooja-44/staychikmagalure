@@ -11,3 +11,17 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
     show-sql: true
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: poojadhn45@gmail.com
+    password: pttf eqjf vtcs znpm
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+
