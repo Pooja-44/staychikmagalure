@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function LoginPage() {
 
@@ -109,7 +110,14 @@ export default function LoginPage() {
             Login
           </button>
 
+         
+  <div className="text-center">
+            <Link href="/forgot-password" className="text-blue-600 hover:underline">
+              Forgot Password?
+            </Link>
+          </div>
         </form>
+        
       </div>
     </div>
   );
