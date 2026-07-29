@@ -4,6 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "";
+
 export default function LoginPage() {
 
     const router = useRouter();
@@ -28,7 +30,7 @@ export default function LoginPage() {
 
   try {
     const response = await fetch(
-      "http://localhost:8080/api/users/login",
+      `${API_BASE_URL}/api/users/login`,
       {
         method: "POST",
         headers: {
