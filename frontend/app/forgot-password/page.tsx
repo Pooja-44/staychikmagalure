@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "";
 import { useRouter } from "next/navigation";
 
 export default function ForgotPasswordPage() {
@@ -21,7 +23,7 @@ export default function ForgotPasswordPage() {
     try {
 
       const response = await fetch(
-        "http://localhost:8080/api/password/forgot",
+        `${API_BASE_URL}/api/password/forgot`,
         {
           method: "POST",
           headers: {

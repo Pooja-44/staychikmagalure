@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "";
+
 export default function RegisterPage() {
   const [formData, setFormData] = useState({
     name: "",
@@ -26,7 +28,7 @@ export default function RegisterPage() {
 
     try {
       const response = await fetch(
-        "http://localhost:8080/api/users/register",
+        `${API_BASE_URL}/api/users/register`,
         {
           method: "POST",
           headers: {
